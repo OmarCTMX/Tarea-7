@@ -1,0 +1,17 @@
+name: Tarea con Contenedor Python
+
+on: [push]
+
+jobs:
+  ejecucion-en-contenedor:
+    runs-on: ubuntu-latest
+    container: python:3.10-slim
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Verificar tecnología
+        run: |
+          echo "Hola, estoy ejecutando esto desde un contenedor oficial de Python"
+          python --version
