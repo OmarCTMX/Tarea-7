@@ -1,0 +1,30 @@
+# Nombre que aparecerá en la pestaña "Actions" de GitHub
+name: Tarea con Contenedor Python
+
+# El "trigger": se ejecutará cada vez que hagas un push a tu repo
+on: [push]
+
+jobs:
+  # Definimos un trabajo llamado "ejecucion-en-contenedor"
+  ejecucion-en-contenedor:
+    # La máquina virtual base (siempre usamos ubuntu-latest)
+    runs-on: ubuntu-latest
+    
+    # AQUÍ ESTÁ EL TRUCO: Definimos el contenedor de la tecnología elegida
+    # Usaremos la imagen oficial de Python desde Docker Hub
+    container: python:3.10-slim
+
+    steps:
+      # Paso 1: Descargar el código de tu repo al contenedor
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      # Paso 2: Ejecutar una acción dentro del contenedor
+      - name: Verificar tecnología
+        run: |
+          echo "Hola, estoy ejecutando esto desde un contenedor oficial de Python"
+          python --version
+          
+      # Paso 3: Una acción extra (opcional)
+      - name: Imprimir mensaje de éxito
+        run: echo "La tarea se ejecutó correctamente en el contenedor."
